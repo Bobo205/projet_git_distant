@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/* GGBoost global theme tokens */
+:root {
+  --background: #0B0D10; /* noir bleuté profond */
+  --foreground: #EAEAEA;
+  --muted-foreground: #8A8A8A;
+  --accent-cyan: #00F0FF;
+  --accent-pink: #FF007A;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted-foreground);
+  --color-accent: var(--accent-cyan);
+  --color-accentPink: var(--accent-pink);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+}
+
+/* Utility styles for neon look */
+.text-gradient {
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-neon {
+  @apply inline-flex items-center justify-center rounded-2xl px-5 py-3 font-medium transition-colors;
+  background: var(--accent-pink);
+  color: #0b0d10;
+  box-shadow: 0 0 12px rgba(255, 0, 122, 0.5);
+}
+.btn-neon:hover {
+  box-shadow: 0 0 20px rgba(255, 0, 122, 0.7);
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center rounded-2xl px-5 py-3 font-medium;
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  color: var(--foreground);
+}
+.btn-outline:hover {
+  background: rgba(0, 240, 255, 0.08);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+}
+
+.display-font {
+  font-family: var(--font-display), var(--font-body), sans-serif;
+}
